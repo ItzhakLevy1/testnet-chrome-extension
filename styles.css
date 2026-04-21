@@ -1,0 +1,62 @@
+/* באנר מידע */
+.tesnet-extension-banner {
+    position: fixed;
+    top: 20px;
+    left: 20px; /* אתר טסנת בדרך כלל מיושר לימין, נשים בשמאל שלא יפריע */
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    z-index: 10000;
+    border-radius: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    max-width: 200px;
+}
+
+.tesnet-banner-close {
+    float: left;
+    color: white;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* הגדרת כרטיס המשרה כ-Relative כדי שהבאדג' ימוקם נכון */
+.item-wrap {
+    position: relative !important;
+    transition: all 0.3s ease;
+}
+
+/* סימון משרה שהוגשה */
+.job-applied-tesnet {
+    border: 3px solid #4caf50 !important;
+    background-color: #f9fff9 !important;
+}
+
+/* הבאדג' שמופיע במרכז המשרה */
+.job-applied-tesnet::before {
+    content: attr(data-applied-info);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(76, 175, 80, 0.9);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    z-index: 100;
+    width: 70%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    pointer-events: none;
+    white-space: pre-line;
+}
+
+/* הפיכת התוכן המקורי למעט שקוף כדי להבליט את הסימון */
+.job-applied-tesnet .item {
+    opacity: 0.4;
+}
