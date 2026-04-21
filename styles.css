@@ -1,21 +1,21 @@
-/* באנר מידע */
+/* Information Banner */
 .tesnet-extension-banner {
     position: fixed;
     top: 20px;
-    left: 20px; /* אתר טסנת בדרך כלל מיושר לימין, נשים בשמאל שלא יפריע */
+    left: 20px; /* Positioned left as the site is RTL to avoid overlap */
     background: #2c3e50;
     color: white;
     padding: 15px;
     z-index: 10000;
     border-radius: 10px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    direction: rtl;
+    direction: ltr;
     box-shadow: 0 5px 15px rgba(0,0,0,0.4);
     max-width: 200px;
 }
 
 .tesnet-banner-close {
-    float: left;
+    float: right;
     color: white;
     border: none;
     background: none;
@@ -23,19 +23,19 @@
     font-size: 18px;
 }
 
-/* הגדרת כרטיס המשרה כ-Relative כדי שהבאדג' ימוקם נכון */
+/* Set job card to relative for proper badge positioning */
 .item-wrap {
     position: relative !important;
     transition: all 0.3s ease;
 }
 
-/* סימון משרה שהוגשה */
+/* Highlight applied jobs */
 .job-applied-tesnet {
     border: 3px solid #4caf50 !important;
     background-color: #f9fff9 !important;
 }
 
-/* הבאדג' שמופיע במרכז המשרה */
+/* Central badge for applied jobs */
 .job-applied-tesnet::before {
     content: attr(data-applied-info);
     position: absolute;
@@ -56,7 +56,7 @@
     white-space: pre-line;
 }
 
-/* הפיכת התוכן המקורי למעט שקוף כדי להבליט את הסימון */
+/* Dim original content to emphasize the badge */
 .job-applied-tesnet .item {
     opacity: 0.4;
 }

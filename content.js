@@ -40,7 +40,7 @@
 
     // --- 4. Main Processing Logic ---
     const processJobs = () => {
-        // בטסנת כל משרה נמצאת בתוך .item-wrap
+        // In Tesnet, each job is contained within .item-wrap
         const jobCards = document.querySelectorAll(".item-wrap");
         const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 
@@ -48,15 +48,15 @@
             const applyBtn = card.querySelector(".btn.popup-job");
             if (!applyBtn) return;
 
-            // שליפת מזהה המשרה מהאטריביוט הייעודי של האתר
+            // Extract job ID from the site's dedicated attribute
             const jid = applyBtn.getAttribute("data-job-code")?.trim();
 
-            // שחזור מצב קיים מהזיכרון
+            // Restore existing state from storage
             if (jid && storedData[jid]) {
                 markAsApplied(card, storedData[jid]);
             }
 
-            // האזנה ללחיצה על כפתור השליחה
+            // Bind click event to the apply button
             if (applyBtn.dataset.clickBound !== "true") {
                 applyBtn.addEventListener('click', () => {
                     if (jid) {
@@ -75,7 +75,7 @@
     showBanner();
     processJobs();
 
-    // מעקב אחרי שינויים בדף (אם טוענים משרות נוספות ב-AJAX)
+    // Observe page changes (for AJAX loaded jobs or dynamic updates)
     const observer = new MutationObserver(() => {
         processJobs();
     });
